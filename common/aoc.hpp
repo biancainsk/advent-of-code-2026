@@ -45,7 +45,8 @@ inline std::vector<std::string> read_lines(const std::string& path)
     std::ifstream in(path);
     if(!in) throw std::runtime_error("cannot open " + path);
     std::vector<std::string> lines;
-    for(std::string line; std::getline(in, line);) {
+    for(std::string line; std::getline(in, line);)
+    {
         if(!line.empty() && line.back() == '\r')
         {
             line.pop_back();
