@@ -116,9 +116,22 @@ static std::vector<Button> parse(const std::string& text)
         if(tok == "oct")       buttons.push_back({Button::Oct, "", ""});
         else if(tok == "bksp") buttons.push_back({Button::Bksp, "", ""});
         else if(tok[0] == '*') buttons.push_back({Button::Mul, tok.substr(1), ""});
-        else if(tok[0] == '/') buttons.push_back({Button::Div, tok.substr(1), ""});
+        else if(tok[0] == '/')
+        {
+            if(dec::normalize(tok.substr(1)) == "0")
+            {
+                throw std::runtime_error("division by zero in button [" + tok + "]");
+            }
+            buttons.push_back({Button::Div, tok.substr(1), ""});
+        }
         else if(auto arrow = tok.find("->"); arrow != std::string::npos)
         {
+            // An empty search string would match at every position without
+            // advancing, so the replace loop in press() would never end.
+            if(arrow == 0)
+            {
+                throw std::runtime_error("empty search string in button [" + tok + "]");
+            }
             buttons.push_back({Button::Replace, tok.substr(0, arrow), tok.substr(arrow + 2)});
         }
         else
