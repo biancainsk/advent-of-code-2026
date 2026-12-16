@@ -188,8 +188,17 @@ static i64 print_time(const Board& b)
 
 static i64 part1(Board b)
 {
-    deduce(b);
-    return print_time(b);
+    // Same error handling as part2: report the problem instead of terminating.
+    try
+    {
+        deduce(b);
+        return print_time(b);
+    }
+    catch(const std::exception& e)
+    {
+        std::cerr << "Part 1: " << e.what() << '\n';
+        return -1;
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -504,7 +513,14 @@ int main(int argc, char** argv)
     if(std::getenv("AOC_SHOW"))  // AOC_SHOW=1 ./build/day09  prints the deduced board
     {
         Board b = board;
-        deduce(b);
+        try
+        {
+            deduce(b);
+        }
+        catch(const std::exception&)
+        {
+            // part1 reports the error; show the board as far as deduce got.
+        }
         std::cout << render(b) << '\n';
     }
     run("Part 1", [&] { return part1(board); });
