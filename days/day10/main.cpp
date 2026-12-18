@@ -197,14 +197,23 @@ private:
 
 static i64 part1(const std::vector<Region>& regions)
 {
-    i64 product = 1;
-    for(const auto& reg : regions)
+    // Report an unsolvable region instead of terminating (same as day 9).
+    try
     {
-        const i64 moves = RegionSolver(reg).solve();
-        if(std::getenv("AOC_SHOW")) std::cout << "  region: " << moves << " moves\n";
-        product *= moves;
+        i64 product = 1;
+        for(const auto& reg : regions)
+        {
+            const i64 moves = RegionSolver(reg).solve();
+            if(std::getenv("AOC_SHOW")) std::cout << "  region: " << moves << " moves\n";
+            product *= moves;
+        }
+        return product;
     }
-    return product;
+    catch(const std::exception& e)
+    {
+        std::cerr << "Part 1: " << e.what() << '\n';
+        return -1;
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -346,14 +355,22 @@ private:
 
 static i64 part2(const std::vector<Region>& regions)
 {
-    i64 product = 1;
-    for(const auto& reg : regions)
+    try
     {
-        const i64 moves = BroadcastSolver(reg).solve();
-        if(std::getenv("AOC_SHOW")) std::cout << "  region (broadcast): " << moves << " instructions\n";
-        product *= moves;
+        i64 product = 1;
+        for(const auto& reg : regions)
+        {
+            const i64 moves = BroadcastSolver(reg).solve();
+            if(std::getenv("AOC_SHOW")) std::cout << "  region (broadcast): " << moves << " instructions\n";
+            product *= moves;
+        }
+        return product;
     }
-    return product;
+    catch(const std::exception& e)
+    {
+        std::cerr << "Part 2: " << e.what() << '\n';
+        return -1;
+    }
 }
 
 int main(int argc, char** argv)
